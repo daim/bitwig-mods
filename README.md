@@ -8,7 +8,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), loaded with [Patchbay](https:
 
 ## Install
 
-Download `<mod-id>-<version>.zip` from the [Releases](https://github.com/Daim/bitwig-mods/releases) page and add it in Patchbay with **Add Mod…**. To build from source, see [BUILDING.md](BUILDING.md).
+Download `<mod-id>-<version>.zip` from the [Releases](https://github.com/daim/bitwig-mods/releases) page and add it in Patchbay with **Add Mod…**. To build from source, see [BUILDING.md](BUILDING.md).
 
 ## Layout
 

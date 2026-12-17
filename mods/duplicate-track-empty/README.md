@@ -31,5 +31,6 @@ Each run is logged with what the copy lost and what is left on it (should be 0).
 
 ## Changes
 
+- **0.2.2**: author written in lower case (daim). No change in behaviour.
 - **0.2.1**: Java package renamed to `com.daim.dte`. No change in behaviour; the action ID and assigned keys stay.
 - **0.2.0**: first working version.
