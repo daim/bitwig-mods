@@ -1,4 +1,4 @@
-package com.dennis.dte;
+package com.daim.dte;
 
 import bitwig.obf.aBW;
 import bitwig.obf.aCp;

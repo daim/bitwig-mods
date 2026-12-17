@@ -2,7 +2,7 @@
 
 Duplicates the selected track the way Bitwig's own **Duplicate** does, with its devices, settings, routing, colour and name, and leaves the copy empty: no clips in the arranger (comping takes included), no clips in the clip launcher, no automation. One undo step: a single **Undo** removes the copy.
 
-- Mod ID: `duplicate-track-empty`. Java package: `com.dennis.dte`.
+- Mod ID: `duplicate-track-empty`. Java package: `com.daim.dte`.
 - Built against Bitwig 6.1.4 (macOS). Tested on Bitwig 6.1.4 on macOS.
 - Needs **Framework: Actions and Menus** 0.7.0-dev.1 or later, which comes with Patchbay.
 
@@ -31,4 +31,5 @@ Each run is logged with what the copy lost and what is left on it (should be 0).
 
 ## Changes
 
+- **0.2.1**: Java package renamed to `com.daim.dte`. No change in behaviour; the action ID and assigned keys stay.
 - **0.2.0**: first working version.
