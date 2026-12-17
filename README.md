@@ -4,7 +4,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), loaded with [Patchbay](https:
 
 | Mod | What it does |
 |---|---|
-| [Tracks: Duplicate Track without Events](mods/duplicate-track-empty) | Duplicates the selected track with its devices and settings, but without clips and automation, in one undo step. |
+| [Track: Duplicate without Events](mods/duplicate-track-empty) | Duplicates the selected track with its devices and settings, but without clips and automation, in one undo step. |
 
 ## Install
 

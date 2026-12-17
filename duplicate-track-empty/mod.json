@@ -2,9 +2,9 @@
   "manifest_version": 2,
   "mod": {
     "id": "duplicate-track-empty",
-    "name": "Tracks: Duplicate Track without Events",
-    "area": "Tracks",
-    "version": "0.2.2",
+    "name": "Track: Duplicate without Events",
+    "area": "Track",
+    "version": "0.2.3",
     "author": "daim",
     "description": "Duplicate Track without Events: duplicates the selected track with its devices and settings, but without arranger clips, launcher clips and automation, in one undo step. No key of its own: assign one in Settings > Shortcuts (General).",
     "homepage": "https://github.com/daim/bitwig-mods/tree/main/mods/duplicate-track-empty",

@@ -1,4 +1,4 @@
-# Tracks: Duplicate Track without Events
+# Track: Duplicate without Events
 
 Duplicates the selected track the way Bitwig's own **Duplicate** does, with its devices, settings, routing, colour and name, and leaves the copy empty: no clips in the arranger (comping takes included), no clips in the clip launcher, no automation. One undo step: a single **Undo** removes the copy.
 
@@ -31,6 +31,7 @@ Each run is logged with what the copy lost and what is left on it (should be 0).
 
 ## Changes
 
+- **0.2.3**: renamed to "Track: Duplicate without Events", so Patchbay lists it under Arranger like other track mods. The action in Settings > Shortcuts keeps its name and ID.
 - **0.2.2**: author written in lower case (daim). No change in behaviour.
 - **0.2.1**: Java package renamed to `com.daim.dte`. No change in behaviour; the action ID and assigned keys stay.
 - **0.2.0**: first working version.
