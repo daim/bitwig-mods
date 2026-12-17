@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "duplicate-track-empty",
+    "name": "Tracks: Duplicate Track without Events",
+    "area": "Tracks",
+    "version": "0.2.0",
+    "author": "Daim",
+    "description": "Duplicate Track without Events: duplicates the selected track with its devices and settings, but without arranger clips, launcher clips and automation, in one undo step. No key of its own: assign one in Settings > Shortcuts (General).",
+    "homepage": "https://github.com/Daim/bitwig-mods/tree/main/mods/duplicate-track-empty",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "targets": {},
+  "hooks": [],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.7.0-dev.1"
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  },
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}
