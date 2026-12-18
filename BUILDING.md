@@ -4,7 +4,7 @@
 
 It needs:
 
-- A JDK 21 or later (`JAVA_HOME`, or `javac`, `java` and `jar` on the `PATH`).
+- A JDK 25 or later (`JAVA_HOME`, or `javac`, `java` and `jar` on the `PATH`). Patchbay's mod kit needs 25; the mods are compiled for Java 21 (`--release 21`).
 - Patchbay (BML) installed; `BML` points at its install folder, e.g. `~/Library/Application Support/PatchbayLauncher/installs/BML-<version>-macos`.
 - `BITWIG_JAVA`: Bitwig's `Contents/Java` folder for the Bitwig version in the mod's `built_against`, e.g. `/Applications/Bitwig Studio.app/Contents/Java`.
 - The frameworks named in `build.json`'s `classpath_mods`, installed in Patchbay (their `helper.jar` is read from `$BML/mods/<id>/`).

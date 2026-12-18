@@ -5,6 +5,7 @@ Mods for [Bitwig Studio](https://www.bitwig.com/), loaded with [Patchbay](https:
 | Mod | What it does |
 |---|---|
 | [Track: Duplicate without Events](mods/duplicate-track-empty) | Duplicates the selected track with its devices and settings, but without clips and automation, in one undo step. |
+| [Notifications: No Update Check at Start](mods/no-startup-update-check) | Bitwig no longer looks for a new version at every start, so its update message doesn't appear. Check for Updates in the menu still works. |
 
 ## Install
 

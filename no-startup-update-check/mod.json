@@ -1,0 +1,80 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "no-startup-update-check",
+    "name": "Notifications: No Update Check at Start",
+    "version": "0.1.1",
+    "author": "daim",
+    "description": "Bitwig doesn't look for a new version at every start, so its update message no longer appears. Check for Updates in the menu still works.",
+    "homepage": "https://github.com/daim/bitwig-mods/tree/main/mods/no-startup-update-check",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.daim.nsu.NoUpdateCheck"
+  },
+  "targets": {
+    "aAA.run": {
+      "kind": "method",
+      "owner": "aAA",
+      "name": "run",
+      "descriptor": "()V"
+    },
+    "Wkj.MRY": {
+      "kind": "method",
+      "owner": "Wkj",
+      "name": "MRY",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;Z)LdlX;"
+    },
+    "aAA.hUR": {
+      "kind": "field",
+      "owner": "aAA",
+      "name": "hUR",
+      "descriptor": "Z"
+    }
+  },
+  "hooks": [
+    {
+      "id": "note-who-asked",
+      "target": "aAA.run",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "noteWhoAsked",
+        "descriptor": "(LaAA;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "skip-startup-request",
+      "target": "aAA.run",
+      "transform": "REPLACE_INVOKE",
+      "bridge": {
+        "method": "request",
+        "descriptor": "(LWkj;Ljava/lang/String;Ljava/lang/String;Z)LdlX;",
+        "args": []
+      },
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Wkj.MRY",
+        "occurrence": 1
+      }
+    }
+  ],
+  "opens": [
+    "aAA.hUR"
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
