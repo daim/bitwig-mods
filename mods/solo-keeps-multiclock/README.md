@@ -13,4 +13,4 @@ Only tracks count. Layers and chains inside a device (Instrument Layer, Drum Mac
 
 No key, no menu: it works as soon as it is installed. What it did is written to the Patchbay session log.
 
-Status: built for Bitwig 6.1.4 (macOS) with Patchbay 0.36.0-dev.17, not tried in Bitwig yet. Built for macOS only. Untested: undo of a solo, Exclusive Solo, and opening a project that was saved with solos on.
+Status: used in Bitwig 6.1.4 (macOS) with Patchbay 0.36.0-dev.17: soloing and unsoloing other tracks works. Built for macOS only. Not tested on purpose yet: undo of a solo, Exclusive Solo, and opening a project that was saved with solos on.
