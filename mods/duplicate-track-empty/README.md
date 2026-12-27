@@ -1,9 +1,9 @@
 # Track: Duplicate without Events
 
-Duplicates the selected track the way Bitwig's own **Duplicate** does, with its devices, settings, routing, colour and name, and leaves the copy empty: no clips in the arranger (comping takes included), no clips in the clip launcher, no automation. One undo step: a single **Undo** removes the copy.
+Duplicates the selected track the way Bitwig's own **Duplicate** does, with its devices, settings, routing, colour and name, and leaves the copy empty: no clips in the arranger (comping takes included), no clips in the clip launcher, no automation. Usually one undo step: a single **Undo** removes the copy. While the transport plays, see below: two steps.
 
 - Mod ID: `duplicate-track-empty`. Java package: `com.daim.dte`.
-- Built against Bitwig 6.1.4 (macOS). Tested on Bitwig 6.1.4 on macOS.
+- Built against Bitwig 6.1.4 (macOS). Tested on Bitwig 6.1.4 on macOS; the fix for a running transport (0.2.4) is not tested yet.
 - Needs **Framework: Actions and Menus** 0.7.0-dev.1 or later, which comes with Patchbay.
 
 ## Use
@@ -28,6 +28,10 @@ All in one undo step (the project's own begin and end of an undoable change, as 
 Bitwig's general delete and duplicate of document objects refuse tracks and clips (a class cast inside Bitwig), so they aren't used.
 
 Each run is logged with what the copy lost and what is left on it (should be 0).
+
+## While the transport plays
+
+Duplicating a track makes Bitwig's audio engine rebuild for a moment. Deleting the copy's clips during that moment crashed the engine while the transport was playing (Bitwig 6.1.4, macOS). So when the engine isn't ready right after the duplicate, the mod waits until it has been ready for two checks in a row (every 50 ms, up to 10 s), then clears the copy. That second part is its own undo step with the same name: **Undo** once brings the clips back on the copy, twice removes the copy. If the copy is gone by then, nothing is cleared; if the engine isn't ready within 10 s, the copy keeps its clips. Both are logged.
 
 ## Changes
 

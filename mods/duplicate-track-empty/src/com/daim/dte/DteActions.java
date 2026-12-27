@@ -28,6 +28,9 @@ import java.util.Map;
  *   takes:     track / take_note_clip_lanes / arrangement_timeline / events
  *   automation: track / automation_lanes / lanes / (arrangement_timeline / events, launcher_slots / slots / clip)
  * One undo step: pHd.cfM(name, false) begins it, pHd.cfM(false) ends it (as the controller API does).
+ * While the audio engine rebuilds after the duplicate (g2L.YxM() false, e.g. while the transport plays), the copy
+ * is cleared later, in a second undo step: deleting its clips at once crashed the engine. dpN.TVZ(): the app;
+ * cfM(Runnable, delay, period) a timer, asyncExec(Runnable) the UI thread.
  * Duplicate: as the controller API's Track.duplicate(), through the channel selection (project.wIw().E3():
  * select the track, then duplicate). Clearing the copy: the arrangement timeline's action delete_all_events,
  * the slots' Us.Ucl() (ClipLauncherSlot.deleteClip()), the track's action delete_all_automation_lanes.
@@ -58,7 +61,8 @@ public final class DteActions implements ActionProvider {
             Map<oDc, Boolean> before = new IdentityHashMap<>();
             for (oDc t : allTracks(root)) before.put(t, true);
 
-            project.cfM(UNDO, false); // begin one undo step
+            oDc copy;
+            project.cfM(UNDO, false); // begin the undo step
             try {
                 // duplicate as the controller API's Track.duplicate() does: through the editor's channel
                 // selection (project.wIw().E3()): select the track, then duplicate the selection
@@ -71,32 +75,78 @@ public final class DteActions implements ActionProvider {
                 List<oDc> added = new ArrayList<>();
                 for (oDc t : allTracks(root)) if (!before.containsKey(t)) added.add(t);
                 if (added.size() != 1) { MOD.log("copy not found: " + added.size() + " new tracks"); return; }
-                oDc copy = added.get(0);
-                oDc lane = one(copy, "main_note_clip_lane");
-                // arranger clips: the arrangement timeline's own action delete_all_events (also for comping takes)
-                int arranger = list(one(lane, "arrangement_timeline"), "events").size();
-                boolean ok = runAction(one(lane, "arrangement_timeline"), "delete_all_events");
-                for (oDc take : list(copy, "take_note_clip_lanes")) ok &= runAction(one(take, "arrangement_timeline"), "delete_all_events");
-                // launcher clips: as the controller API's ClipLauncherSlot.deleteClip() does (Us.Ucl() on the slot)
-                int launcher = 0;
-                for (oDc slot : list(one(lane, "launcher_slots"), "slots")) {
-                    if (one(slot, "clip") == null) continue;
-                    if (slot instanceof bitwig.obf.Us us) { us.Ucl(); launcher++; }
-                    else { MOD.log("slot is no Us: " + slot.getClass().getName()); ok = false; }
-                }
-                // automation: the track's own action delete_all_automation_lanes
-                int lanes = list(one(copy, "automation_lanes"), "lanes").size();
-                ok &= runAction(copy, "delete_all_automation_lanes");
-                int left = list(one(lane, "arrangement_timeline"), "events").size() + list(one(copy, "automation_lanes"), "lanes").size();
-                for (oDc slot : list(one(lane, "launcher_slots"), "slots")) if (one(slot, "clip") != null) left++;
-                MOD.log("duplicated " + track + ": the copy lost " + arranger + " arranger clips, " + launcher + " launcher clips, "
-                        + lanes + " automation lanes; left on the copy: " + left + (ok ? "" : " (an action was missing)"));
+                copy = added.get(0);
+                if (engineReady(project)) { clear(track, copy); return; } // one undo step, as before
             } finally {
                 project.cfM(false); // end the undo step
             }
+            // The audio engine is still building the copy (this is the case while the transport plays). Deleting its
+            // clips now crashed the engine (27.12.2026, exit code 139, right after "isEngineReadyChanged(true->false)").
+            // So the copy is cleared once the engine is ready again, in a second undo step of the same name.
+            later(project, root, track, copy);
         } catch (Throwable f) {
             MOD.log("failed", f);
         }
+    }
+
+    private static final long TICK_MS = 50;
+    private static final int MAX_TICKS = 200; // 10 s
+
+    /** Clears the copy on the UI thread once the engine has been ready for two ticks in a row. */
+    private static void later(pHd project, oDc root, oDc track, oDc copy) {
+        MOD.log("engine busy after duplicating " + track + ": clearing the copy once it is ready");
+        int[] ticks = {0, 0}; // ticks waited, ticks ready in a row
+        java.util.TimerTask[] task = {null};
+        task[0] = bitwig.obf.dpN.TVZ().cfM(() -> bitwig.obf.dpN.TVZ().asyncExec(() -> { // a timer, then the UI thread
+            if (task[0] == null) return;
+            try {
+                ticks[0]++;
+                ticks[1] = engineReady(project) ? ticks[1] + 1 : 0;
+                if (ticks[1] < 2 && ticks[0] < MAX_TICKS) return;
+                task[0].cancel();
+                task[0] = null;
+                if (ticks[1] < 2) { MOD.log("engine not ready after " + (MAX_TICKS * TICK_MS / 1000) + " s: the copy keeps its clips"); return; }
+                if (!allTracks(root).contains(copy)) { MOD.log("the copy is gone (undo?): nothing to clear"); return; }
+                project.cfM(UNDO, false);
+                try { clear(track, copy); } finally { project.cfM(false); }
+            } catch (Throwable f) {
+                if (task[0] != null) { task[0].cancel(); task[0] = null; }
+                MOD.log("failed", f);
+            }
+        }), TICK_MS, TICK_MS);
+    }
+
+    /** True when the project's audio engine is connected and ready (g2L.YxM(): fields Esj and vWZ, Esj is the
+     *  value logged as FloatDocument.isEngineReadyChanged). Unknown project class: assumed ready, as before. */
+    private static boolean engineReady(pHd project) {
+        try {
+            return !(project instanceof com.bitwig.flt.document.core.master.g2L g) || g.YxM();
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    /** Deletes on the copy its arranger clips, launcher clips and automation. */
+    private static void clear(oDc track, oDc copy) {
+        oDc lane = one(copy, "main_note_clip_lane");
+        // arranger clips: the arrangement timeline's own action delete_all_events (also for comping takes)
+        int arranger = list(one(lane, "arrangement_timeline"), "events").size();
+        boolean ok = runAction(one(lane, "arrangement_timeline"), "delete_all_events");
+        for (oDc take : list(copy, "take_note_clip_lanes")) ok &= runAction(one(take, "arrangement_timeline"), "delete_all_events");
+        // launcher clips: as the controller API's ClipLauncherSlot.deleteClip() does (Us.Ucl() on the slot)
+        int launcher = 0;
+        for (oDc slot : list(one(lane, "launcher_slots"), "slots")) {
+            if (one(slot, "clip") == null) continue;
+            if (slot instanceof bitwig.obf.Us us) { us.Ucl(); launcher++; }
+            else { MOD.log("slot is no Us: " + slot.getClass().getName()); ok = false; }
+        }
+        // automation: the track's own action delete_all_automation_lanes
+        int lanes = list(one(copy, "automation_lanes"), "lanes").size();
+        ok &= runAction(copy, "delete_all_automation_lanes");
+        int left = list(one(lane, "arrangement_timeline"), "events").size() + list(one(copy, "automation_lanes"), "lanes").size();
+        for (oDc slot : list(one(lane, "launcher_slots"), "slots")) if (one(slot, "clip") != null) left++;
+        MOD.log("duplicated " + track + ": the copy lost " + arranger + " arranger clips, " + launcher + " launcher clips, "
+                + lanes + " automation lanes; left on the copy: " + left + (ok ? "" : " (an action was missing)"));
     }
 
     /** Runs a document object's named action (no arguments); false when it has none of that name. */
