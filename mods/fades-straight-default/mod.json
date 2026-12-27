@@ -1,0 +1,89 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "fades-straight-default",
+    "name": "Fades: Straight by Default",
+    "area": "Arranger",
+    "version": "0.1.0-dev.1",
+    "author": "daim",
+    "description": "A fade you drag out of an audio event's edge, and the crossfade that comes with it, starts straight instead of as Bitwig's S-curve. Auto-Fade, Reset Fades and existing fades are not changed; ALT-click still toggles the shape.",
+    "homepage": "https://github.com/daim/bitwig-mods/tree/main/mods/fades-straight-default",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.daim.fsd.StraightFades"
+  },
+  "targets": {
+    "DYF.cfM.in": {
+      "kind": "method",
+      "owner": "DYF",
+      "name": "cfM",
+      "descriptor": "(Ljava/util/Collection;DZLOjS;LOHZ;)V"
+    },
+    "DYF.cfM.out": {
+      "kind": "method",
+      "owner": "DYF",
+      "name": "cfM",
+      "descriptor": "(Ljava/util/Collection;DZLBz;LOHZ;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "fade-in-before",
+      "target": "DYF.cfM.in",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "fadeInBefore",
+        "descriptor": "(Ljava/util/Collection;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "fade-in-after",
+      "target": "DYF.cfM.in",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "fadeInAfter",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "fade-out-before",
+      "target": "DYF.cfM.out",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "fadeOutBefore",
+        "descriptor": "(Ljava/util/Collection;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "fade-out-after",
+      "target": "DYF.cfM.out",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "fadeOutAfter",
+        "descriptor": "()V",
+        "args": []
+      }
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
