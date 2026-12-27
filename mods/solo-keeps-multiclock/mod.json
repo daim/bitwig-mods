@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "solo-keeps-multiclock",
+    "name": "Solo: Keep the Multiclock Track Playing",
+    "area": "Mixer",
+    "version": "0.1.0-dev.1",
+    "author": "daim",
+    "description": "A special case for hardware synced by an E-RM Multiclock (see the README): while any other track is soloed, the track with the Multiclock plug-in is soloed too, so the sync signal keeps going out. When the last other solo goes off, the mod unsolos it again, unless you soloed it yourself.",
+    "homepage": "https://github.com/daim/bitwig-mods/tree/main/mods/solo-keeps-multiclock",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.daim.skm.SoloKeeper"
+  },
+  "targets": {
+    "aXn.lYc": {
+      "kind": "method",
+      "owner": "aXn",
+      "name": "lYc",
+      "descriptor": "(Z)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "solo-changed",
+      "target": "aXn.lYc",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "soloChanged",
+        "descriptor": "(LaXn;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
