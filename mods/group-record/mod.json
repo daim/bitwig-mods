@@ -1,0 +1,621 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "group-record",
+    "name": "Group: Record into the Group and the Tracks Inside",
+    "area": "Clip Launcher",
+    "version": "0.2.0-dev.42",
+    "author": "daim",
+    "description": "Special case, source only. For the group track named Osmose only: its arm button arms the group and the tracks inside it, and its launcher slots work like a track's. The record button in an empty group slot records the group's input as an audio clip and a clip on every armed track inside, in the same row; a click on the group's clip ends all of them together, and the group's stop buttons stop the tracks inside too.",
+    "homepage": "https://github.com/daim/bitwig-mods/tree/main/mods/group-record",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.daim.grr.GroupRecord"
+  },
+  "targets": {
+    "bEe.MRY": {
+      "kind": "method",
+      "owner": "bEe",
+      "name": "MRY",
+      "descriptor": "(Ldve;LiKU;Lxlf;)LdAd;"
+    },
+    "BPP.IwV": {
+      "kind": "method",
+      "owner": "BPP",
+      "name": "IwV",
+      "descriptor": "()Lcom/bitwig/ramona/core/lBQ;"
+    },
+    "iKU.LGf": {
+      "kind": "method",
+      "owner": "iKU",
+      "name": "LGf",
+      "descriptor": "()Lcom/bitwig/ramona/core/lBQ;"
+    },
+    "dep.lYc": {
+      "kind": "method",
+      "owner": "dep",
+      "name": "lYc",
+      "descriptor": "(Lcom/bitwig/ramona/core/oDc;)Z"
+    },
+    "deS.eLY": {
+      "kind": "method",
+      "owner": "deS",
+      "name": "eLY",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;I)Z"
+    },
+    "dep.MRY": {
+      "kind": "method",
+      "owner": "dep",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/ramona/core/oDc;Z)V"
+    },
+    "bed.JqA": {
+      "kind": "method",
+      "owner": "bed",
+      "name": "JqA",
+      "descriptor": "()V"
+    },
+    "bed.pYg": {
+      "kind": "method",
+      "owner": "bed",
+      "name": "pYg",
+      "descriptor": "()Z"
+    },
+    "bdH.IwV": {
+      "kind": "method",
+      "owner": "bdH",
+      "name": "IwV",
+      "descriptor": "(LTp1;)V"
+    },
+    "dnF.cfM": {
+      "kind": "method",
+      "owner": "dnF",
+      "name": "cfM",
+      "descriptor": "(Ldve;IIII)LdnF;"
+    },
+    "dXD.cfM": {
+      "kind": "method",
+      "owner": "dXD",
+      "name": "cfM",
+      "descriptor": "([Ldve;)LdXD;"
+    },
+    "bed.UNj": {
+      "kind": "method",
+      "owner": "bed",
+      "name": "UNj",
+      "descriptor": "(LUs;)V"
+    },
+    "Us.Hnt": {
+      "kind": "method",
+      "owner": "Us",
+      "name": "Hnt",
+      "descriptor": "(Z)V"
+    },
+    "bed.hUR": {
+      "kind": "method",
+      "owner": "bed",
+      "name": "hUR",
+      "descriptor": "(LUs;)V"
+    },
+    "Us.MRY": {
+      "kind": "method",
+      "owner": "Us",
+      "name": "MRY",
+      "descriptor": "(ZZ)V"
+    },
+    "bch.zpW": {
+      "kind": "method",
+      "owner": "bch",
+      "name": "zpW",
+      "descriptor": "()V"
+    },
+    "bch.wYK": {
+      "kind": "method",
+      "owner": "bch",
+      "name": "wYK",
+      "descriptor": "()V"
+    },
+    "btB.cfM": {
+      "kind": "method",
+      "owner": "btB",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/kWY;)Ldve;"
+    },
+    "dVN.HL": {
+      "kind": "method",
+      "owner": "dVN",
+      "name": "HL",
+      "descriptor": "(Ldve;)V"
+    },
+    "bdH.cfM": {
+      "kind": "method",
+      "owner": "bdH",
+      "name": "cfM",
+      "descriptor": "(JJJJ)V"
+    },
+    "bdH.eLY": {
+      "kind": "method",
+      "owner": "bdH",
+      "name": "eLY",
+      "descriptor": "(J)J"
+    },
+    "bdO.MRY": {
+      "kind": "method",
+      "owner": "bdO",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/graphics/SYo;)V"
+    },
+    "bdO.hUR": {
+      "kind": "method",
+      "owner": "bdO",
+      "name": "hUR",
+      "descriptor": "(Lcom/bitwig/graphics/SYo;)V"
+    },
+    "bed.wYK": {
+      "kind": "method",
+      "owner": "bed",
+      "name": "wYK",
+      "descriptor": "()Liok;"
+    },
+    "com.bitwig.flt.document.core.iface.WSA.VpW": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/iface/WSA",
+      "name": "VpW",
+      "descriptor": "()Z"
+    },
+    "bed.Hnt": {
+      "kind": "method",
+      "owner": "bed",
+      "name": "Hnt",
+      "descriptor": "(LUs;)Lbdg;"
+    },
+    "Us.qoU": {
+      "kind": "method",
+      "owner": "Us",
+      "name": "qoU",
+      "descriptor": "()Lcom/bitwig/ramona/core/lBQ;"
+    },
+    "bed.TMF": {
+      "kind": "method",
+      "owner": "bed",
+      "name": "TMF",
+      "descriptor": "(LUs;)V"
+    },
+    "Us.tp2": {
+      "kind": "method",
+      "owner": "Us",
+      "name": "tp2",
+      "descriptor": "()V"
+    },
+    "deV.cfM": {
+      "kind": "method",
+      "owner": "deV",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/ramona/core/oDc;Ljava/util/List;)Ljava/lang/Object;"
+    },
+    "zZi.MRY": {
+      "kind": "method",
+      "owner": "zZi",
+      "name": "MRY",
+      "descriptor": "(ZZ)V"
+    },
+    "zZi.cfM": {
+      "kind": "method",
+      "owner": "zZi",
+      "name": "cfM",
+      "descriptor": "(ZLJOc;)V"
+    },
+    "zZi.cfM-2": {
+      "kind": "method",
+      "owner": "zZi",
+      "name": "cfM",
+      "descriptor": "(LJOc;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "arm-button-entry",
+      "target": "bEe.MRY",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "armButtonEntry",
+        "descriptor": "(LiKU;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "arm-button-allowed",
+      "target": "bEe.MRY",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "BPP.IwV",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "armAllowed",
+        "descriptor": "(LBPP;)Lcom/bitwig/ramona/core/lBQ;",
+        "args": []
+      }
+    },
+    {
+      "id": "arm-button-value",
+      "target": "bEe.MRY",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "iKU.LGf",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "armValue",
+        "descriptor": "(LiKU;)Lcom/bitwig/ramona/core/lBQ;",
+        "args": []
+      }
+    },
+    {
+      "id": "group-arm-allowed-read",
+      "target": "dep.lYc",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "deS.eLY",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "boolRead",
+        "descriptor": "(LdeS;Lcom/bitwig/ramona/core/OLR;I)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "group-arm-changed",
+      "target": "dep.MRY",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "boolWritten",
+        "descriptor": "(Ldep;Lcom/bitwig/ramona/core/oDc;Z)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "slot-buttons",
+      "target": "bed.JqA",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "slotButtons",
+        "descriptor": "(Lbed;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "child-slot-buttons",
+      "target": "bed.JqA",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "returns": "all",
+      "bridge": {
+        "method": "childSlotButtons",
+        "descriptor": "(Lbed;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "slot-group-flag",
+      "target": "bed.JqA",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bed.pYg",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "slotIsGroupSlot",
+        "descriptor": "(Lbed;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "group-cell-entry",
+      "target": "bdH.IwV",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "groupCell",
+        "descriptor": "(LTp1;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "group-cell-slot-inset",
+      "target": "bdH.IwV",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dnF.cfM",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "groupCellSlotInset",
+        "descriptor": "(Ldve;IIII)LdnF;",
+        "args": []
+      }
+    },
+    {
+      "id": "group-cell-stack",
+      "target": "bdH.IwV",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXD.cfM",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "groupCellStack",
+        "descriptor": "([Ldve;)LdXD;",
+        "args": []
+      }
+    },
+    {
+      "id": "group-slot-stop",
+      "target": "bed.UNj",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "Us.Hnt",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "groupSlotStop",
+        "descriptor": "(LUs;Z)V",
+        "args": []
+      }
+    },
+    {
+      "id": "group-slot-stop-launch",
+      "target": "bed.hUR",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "Us.MRY",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "groupSlotStopLaunch",
+        "descriptor": "(LUs;ZZ)V",
+        "args": []
+      }
+    },
+    {
+      "id": "group-track-stop",
+      "target": "bch.zpW",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "groupTrackStop",
+        "descriptor": "(Lbch;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "group-track-stop-2",
+      "target": "bch.wYK",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "groupTrackStop2",
+        "descriptor": "(Lbch;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "group-stop-column",
+      "target": "btB.cfM",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "groupStopColumn",
+        "descriptor": "(Lcom/bitwig/flt/document/core/iface/kWY;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "group-stop-header",
+      "target": "btB.cfM",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dVN.HL",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "groupStopHeader",
+        "descriptor": "(LdVN;Ldve;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "group-cell-low",
+      "target": "bdH.cfM",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bdH.eLY",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "groupCellLow",
+        "descriptor": "(LbdH;J)J",
+        "args": []
+      }
+    },
+    {
+      "id": "group-cell-play",
+      "target": "bdO.MRY",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bdO.hUR",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "groupCellPlay",
+        "descriptor": "(LbdO;Lcom/bitwig/graphics/SYo;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "slot-background",
+      "target": "bed.wYK",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bed.pYg",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "slotBackground",
+        "descriptor": "(Lbed;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "slot-armed",
+      "target": "bed.JqA",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "com.bitwig.flt.document.core.iface.WSA.VpW",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "slotTrackArmed",
+        "descriptor": "(Lcom/bitwig/flt/document/core/iface/WSA;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "slot-record-highlight",
+      "target": "bed.Hnt",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "Us.qoU",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "recordHighlight",
+        "descriptor": "(LUs;)Lcom/bitwig/ramona/core/lBQ;",
+        "args": []
+      }
+    },
+    {
+      "id": "slot-record",
+      "target": "bed.TMF",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "Us.tp2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "record",
+        "descriptor": "(LUs;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "group-recording-stopped",
+      "target": "deV.cfM",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "engineAction",
+        "descriptor": "(LdeV;Lcom/bitwig/ramona/core/oDc;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "clip-launch-a",
+      "target": "zZi.MRY",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "clipLaunchA",
+        "descriptor": "(LzZi;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "clip-launch-b",
+      "target": "zZi.cfM",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "clipLaunchB",
+        "descriptor": "(LzZi;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "clip-launch-c",
+      "target": "zZi.cfM-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "clipLaunchC",
+        "descriptor": "(LzZi;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  },
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "0.3.0-dev.7"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "opens": [
+    "bdO.hUR"
+  ]
+}
