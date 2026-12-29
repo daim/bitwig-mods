@@ -409,6 +409,17 @@ public final class GroupRecord {
         return bitwig.obf.dXD.cfM(parts);
     }
 
+    /** Crash guard. A controller's launcher clip cursor builds a note editor for its clip (bos.MRY(kPd)) and
+     *  hands it the clip's track side, kPd.Cuu(), into bnZ.Hnt(jFk), which fails on null. After undoing a
+     *  recording in the group (Cmd+Z) that was null and crashed Bitwig, 29.12.2026 (NullPointerException
+     *  "jFk.iCS()" in bnZ.Hnt, GUI Event Thread). Without a track side there is nothing to edit: skip it. */
+    @Hook(id = "note-editor-no-track", target = bitwig.obf.bos.class, method = "MRY(LkPd;)V", at = At.REPLACE_CALL,
+          callOwner = bitwig.obf.bos.class, call = "Hnt(LjFk;)V", occurrence = 1)
+    public static void noteEditorTrack(bitwig.obf.bos editor, bitwig.obf.jFk track) {
+        if (track == null) { MOD.log("note editor: clip without track side, skipped (crash guard)"); return; }
+        editor.Hnt(track);
+    }
+
     /** A slot's stop button (bed.FzB(Us)) stops the slot's track: bed.UNj(Us) calls Us.Hnt(immediately), and
      *  bed.hUR(Us) launches the empty slot, Us.MRY(ZZ), which stops it too. On this group's slots the tracks
      *  inside are stopped along with it, at the same moment (the click), so both stop on the same beat, through their slots in the same row, as on a group's own stop button. */
@@ -434,32 +445,6 @@ public final class GroupRecord {
             stopInside(slot == null ? null : groupOfMaster(slot.Z1C()));
         } catch (Throwable t) {
             MOD.log("stopInside failed", t);
-        }
-    }
-
-    /** The group track's stop button in the launcher's stop column (bch.zpW() calls jFk.RDJ() on its track's
-     *  launcher side) stops the group's own clip only: on this group the tracks inside are stopped with it. */
-    @Hook(id = "group-track-stop", target = bitwig.obf.bch.class, method = "zpW()V", at = At.ENTRY)
-    public static void groupTrackStop(@This bitwig.obf.bch button) {
-        try {
-            bitwig.obf.jFk lane = button.SI();
-            oDc m = master();
-            boolean ours = m instanceof iKU k && k.xcy() == lane;
-            if (ours) stopInside(groupOfMaster(m));
-        } catch (Throwable t) {
-            MOD.log("group-track-stop failed", t);
-        }
-    }
-
-    /** The stop button's click (bch.wYK(): jFk.LEd(), the action a click takes, logged 29.12.2026; zpW() above
-     *  is its other one): on this group the tracks inside are stopped with it, the same way and right after it. */
-    @Hook(id = "group-track-stop-2", target = bitwig.obf.bch.class, method = "wYK()V", at = At.BEFORE_RETURN)
-    public static void groupTrackStop2(@This bitwig.obf.bch button) {
-        try {
-            oDc m = master();
-            if (m instanceof iKU k && k.xcy() == button.SI()) stopInside(groupOfMaster(m), true);
-        } catch (Throwable t) {
-            MOD.log("group-track-stop-2 failed", t);
         }
     }
 
@@ -668,7 +653,7 @@ public final class GroupRecord {
             // the second click: end the recordings, as on a track (their slots now hold clips, launching plays them)
             int n = endInside(group, rel);
             if (groupSlot instanceof Us gs && (gs.UNj() != null || gs.IwV() != null)) gs.MRY(false, false);
-            MOD.log("group " + name(group) + " " + rel + ": recording ended, launched " + n + " slots inside");
+            MOD.log("group " + name(group) + " " + rel + ": recording ended, stopped " + n + " tracks inside");
         } else {
             // as on a track: the armed tracks inside record into their empty slot of this row; a slot that holds a
             // clip is left alone (not overwritten, not launched)
@@ -692,19 +677,37 @@ public final class GroupRecord {
     /** The slots inside the group a group recording in this row started, by row. */
     private static final java.util.Map<String, List<Us>> RECORDED = new java.util.concurrent.ConcurrentHashMap<>();
 
-    /** Ends the recordings inside the group the group recording in row started: launches their slots (which
-     *  hold the recorded clips by now). Returns how many. */
+    /** Ends the recordings inside the group the group recording in row started. The group's own audio clip goes
+     *  on playing (looping) as Bitwig does it; the clips recorded inside (MIDI) do not: their track is stopped as
+     *  its stop button does (jFk.LEd()), which ends the recording at the same launch quantization and keeps the
+     *  clip, asked for 29.12.2026. A slot whose track isn't found is launched as before. Returns how many. */
     private static int endInside(oDc group, String row) {
         List<Us> slots = RECORDED.remove(row);
         if (slots == null) return 0;
         int n = 0;
         BUSY.set(true);
         try {
-            for (Us cs : slots) if (cs.UNj() != null || cs.IwV() != null) { cs.MRY(false, false); n++; }
+            for (Us cs : slots) {
+                if (cs.UNj() == null && cs.IwV() == null) continue;
+                bitwig.obf.jFk lane = laneOf(group, (oDc) cs);
+                if (lane != null) lane.LEd(); else cs.MRY(false, false);
+                n++;
+            }
         } finally {
             BUSY.set(false);
         }
         return n;
+    }
+
+    /** The launcher side (jFk, iKU.xcy()) of the track inside group that holds slot, or null. */
+    private static bitwig.obf.jFk laneOf(oDc group, oDc slot) {
+        String sp = slot.veO();
+        if (sp == null) return null;
+        for (oDc child : children(group)) {
+            String cp = child.veO();
+            if (cp != null && sp.startsWith(cp + "/") && child instanceof iKU k && k.xcy() instanceof bitwig.obf.jFk lane) return lane;
+        }
+        return null;
     }
 
     // ---- document helpers -------------------------------------------------------------------------------------

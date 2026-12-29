@@ -18,8 +18,8 @@ Every other group and track is left as Bitwig has it.
 - No "▶ Scene" header, no ▶ and no hatching in the group's cells.
 - An empty slot shows the stop button ■ while the group is not armed, and the record button ● while it is armed, also with the track collapsed to its smallest height.
 - **●:** the group records its input as an audio clip in its own slot; every armed track inside records into its slot of the same row, if that slot is empty (a clip already there is left alone). While recording, the dot is red.
-- **A click on the group's recording clip** ends all of these recordings at once: the clips inside are launched at the moment of the click, so they end on the same launch quantization as the group's clip, and then play.
-- **■ in a group slot** and the **group track's stop button** (left of the slots) stop the tracks inside too, at the same moment.
+- **A click on the group's recording clip** ends all of these recordings at once: the tracks inside are stopped at the moment of the click, so they end on the same launch quantization as the group's clip. The group's audio clip then plays (loops); the clips recorded inside stay stopped.
+- **■ in a group slot** stops the tracks inside too, at the same moment. The **group track's stop button** (left of the slots) stops only the group's own clip, as on any group.
 
 **Settings > Mods > Group Record:**
 
@@ -36,4 +36,4 @@ What it did is written to the Patchbay session log, with the prefix `[group-reco
 
 ## Status
 
-Used in Bitwig 6.1.4 (macOS) with Patchbay 0.36.0-dev.17, 29.12.2026: arm, recording audio and MIDI, stopping by the group's clip, monitoring on Auto, auto-arm, the slots' look and both stop buttons work. Built for macOS only. Not tested on purpose yet: the enable switch, and recording into a row where a track inside already has a clip.
+Used in Bitwig 6.1.4 (macOS) with Patchbay 0.36.0-dev.17, 29.12.2026: arm, recording audio and MIDI, stopping by the group's clip, monitoring on Auto, auto-arm, the slots' look and the stop button ■ work. Built for macOS only. Not tested on purpose yet: the enable switch, and recording into a row where a track inside already has a clip.
