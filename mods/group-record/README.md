@@ -5,7 +5,7 @@
 ## Setup it expects
 
 - A group track named **Osmose** (case and surrounding spaces ignored). Its audio input is the interface input the Osmose's sound arrives on (here Tascam 7/8). Monitoring on Auto.
-- Inside it, an instrument track that records the Osmose's MIDI (here "Osmose Midi"). No HW Instrument is needed; more tracks inside work too.
+- Inside it, an instrument track that records the Osmose's MIDI (here "Osmose Midi"); more tracks inside work too. The mod doesn't need an HW Instrument on it, but playing the clips back does: without one (out to the Osmose, Use MPE, ±96, no audio return), not all notes reached the Osmose.
 
 Every other group and track is left as Bitwig has it.
 
