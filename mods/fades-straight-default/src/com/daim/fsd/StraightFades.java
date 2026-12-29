@@ -40,6 +40,13 @@ public final class StraightFades {
      *  the worker doesn't call itself. */
     private static final ThreadLocal<Map<uXp, boolean[]>> BEFORE = new ThreadLocal<>();
 
+    /** The checkbox in Settings > Mods > Fades, kept in the mod's settings. Off unless ticked. */
+    private static final bml.api.Settings STORE = MOD.settings();
+    private static final String KEY = "enabled";
+
+    public static boolean enabled() { return STORE.getBoolean(KEY, false); }
+    public static void setEnabled(Boolean on) { STORE.putBoolean(KEY, Boolean.TRUE.equals(on)); }
+
     private StraightFades() {}
 
     @Hook(id = "fade-in-before", target = DYF.class, method = "cfM(Ljava/util/Collection;DZLOjS;LOHZ;)V", at = At.ENTRY)
@@ -55,6 +62,7 @@ public final class StraightFades {
     public static void fadeOutAfter() { after(); }
 
     private static void before(Collection<?> events) {
+        if (!enabled()) { BEFORE.remove(); return; }
         try {
             Map<uXp, boolean[]> zero = new IdentityHashMap<>();
             if (events != null) for (Object o : events) {
