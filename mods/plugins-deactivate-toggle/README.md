@@ -1,6 +1,6 @@
 # Plug-ins: Deactivate / Restore All
 
-> **A special case, probably not for you as it is.** This mod was built for one studio: hardware drum machines (MPC3000, TR-808, SP-1200) synced by an E-RM Multiclock plug-in in Bitwig, and heard through the audio interface's **direct monitoring**. Playing along live needs as little latency as possible ("jam mode"), recording needs everything back on. Several parts are hard-wired to that setup: the device name "multiclock", the track names MPC3000, TR808, SP1200 and S-760 (MPC), and the JAM sign's place in the toolbar. To use it elsewhere, change the constants `KEEP` and `MONITOR_ONLY_IN_JAM` in `PdtActions.java` and build it yourself (see [BUILDING.md](../../BUILDING.md)). There is no release.
+> **A special case, probably not for you as it is.** This mod was built for one studio: hardware drum machines (MPC3000, TR-808, SP-1200) synced by an E-RM Multiclock plug-in in Bitwig, and heard through the audio interface's **direct monitoring**. Playing along live needs as little latency as possible ("jam mode"), recording needs everything back on. Several parts are hard-wired to that setup: the device name "multiclock", the track names MPC3000, TR808, SP1200 and S-760 (MPC) and their group Drums, and the JAM sign's place in the toolbar. To use it elsewhere, change the constants `KEEP`, `MONITOR_ONLY_IN_JAM` and `MONITOR_GROUP` in `PdtActions.java` and build it yourself (see [BUILDING.md](../../BUILDING.md)). There is no release.
 
 ## What it does
 
@@ -11,7 +11,7 @@ One toggle for the whole project:
 
 **Time Shift for the sync track:** put a Time Shift device (set to a negative time) on the track with the multiclock plug-in. Jam mode activates it, so the sync signal goes out earlier and live playing is in time; the toggle back deactivates it, whatever state it was in before.
 
-**Monitoring of the synced drum machines:** on the tracks named MPC3000, TR808, SP1200 and S-760 (MPC) (case, spaces, dashes and brackets ignored; S-760 (MPC) is the audio track of a sampler played by the MPC3000), jam mode sets the monitor mode to On and the toggle back to Off, so they are heard through Bitwig only while jamming, never out of sync while recording.
+**Monitoring of the synced drum machines:** on the tracks named MPC3000, TR808, SP1200 and S-760 (MPC) (case, spaces, dashes and brackets ignored; S-760 (MPC) is the audio track of a sampler played by the MPC3000), and only inside a group named Drums (at any depth; tracks with these names elsewhere are left alone), jam mode sets the monitor mode to On and the toggle back to Off, so they are heard through Bitwig only while jamming, never out of sync while recording.
 
 **The S-760 track after jam mode:** on the way back, the HW Instrument on the track named S-760 (the whole name, case, spaces and dashes ignored; not S-760 (MPC)) is reactivated like the others, but with its on/off switch turned off, so its audio input stays silent while the MPC3000 plays the S-760 on the audio track S-760 (MPC). Turn it on by hand to play the S-760 from Bitwig. A separate undo step.
 

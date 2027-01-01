@@ -208,7 +208,7 @@ public final class PdtActions implements ActionProvider {
             try {
                 if (o.VpW("master_track") instanceof bnq m) for (int i = 0; i < m.MRY(); i++) if (m.Hnt(i) instanceof oDc t) masters.add(t);
             } catch (Throwable t) { /* no such field */ }
-            if (o instanceof ynF t && o instanceof com.bitwig.flt.document.core.master.TL ch && monitoredName(ch) && inside(o, project)) monitored.add(t);
+            if (o instanceof ynF t && o instanceof com.bitwig.flt.document.core.master.TL ch && monitoredName(ch) && inGroup(o) && inside(o, project)) monitored.add(t);
             if (o instanceof xlG d && inside(o, project)) {
                 if (wanted(o)) candidates.add(d);
                 else if (TIME_SHIFT.equals(id(d))) shifts.add(d);
@@ -273,6 +273,22 @@ public final class PdtActions implements ActionProvider {
         if (n == null) return false;
         n = n.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]", "");
         for (String k : MONITOR_ONLY_IN_JAM) if (n.contains(k)) return true;
+        return false;
+    }
+
+    /** Only tracks inside the group "Drums" (through any parent group) switch their monitoring: a track with
+     *  the same name elsewhere in the project is left alone. Compared like the track names: lower case, letters
+     *  and digits only, the whole name. */
+    private static final String MONITOR_GROUP = "drums";
+
+    private static boolean inGroup(oDc track) {
+        int guard = 0;
+        for (oDc p = track.J_(); p != null && guard++ < 256; p = p.J_()) {
+            if (!(p instanceof com.bitwig.flt.document.core.master.TL g)) continue;
+            String n;
+            try { n = g.ca_(); } catch (Throwable t) { continue; }
+            if (n != null && n.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]", "").equals(MONITOR_GROUP)) return true;
+        }
         return false;
     }
 
