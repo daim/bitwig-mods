@@ -2,6 +2,7 @@ package com.daim.pdt;
 
 import bitwig.obf.aBW;
 import bitwig.obf.aCp;
+import bitwig.obf.Qe;   // a boolean value: Grk() reads, MRY(boolean) sets
 import bitwig.obf.fN;   // a track's monitor mode: OFF, AUTO, ON
 import bitwig.obf.ynF;  // a track with a monitor mode (PMs() reads, cfM(fN) sets)
 import bml.actions.ActionProvider;
@@ -122,6 +123,7 @@ public final class PdtActions implements ActionProvider {
                 // back to normal: every Time Shift on the multiclock track goes off, remembered or not
                 for (xlG d : scan.timeShifts) if (d.Pgx() && !switchOff.contains(d)) switchOff.add(d);
                 if (!switchOff.isEmpty()) WSA.MRY(switchOff);     // deactivate the Time Shift again, one undo step
+                int bypassed = switchOffAfterJam(scan.offAfterJam); // before activating, so it comes back switched off
                 if (!reactivate.isEmpty()) WSA.Hnt(reactivate);   // activate, one undo step
                 for (xlG d : reactivate) storedOff.remove(key(d));
                 for (xlG d : switchOff) storedOn.remove(key(d));
@@ -130,6 +132,7 @@ public final class PdtActions implements ActionProvider {
                 SESSION.remove(project);
                 int monOff = monitor(scan.monitored, false);
                 JamLabel.repaintAll();
+                MOD.log("switched off " + bypassed + " of " + scan.offAfterJam.size() + " HW Instruments on the S-760 track");
                 MOD.log("monitoring off on " + monOff + " of " + scan.monitored.size() + " drum machine tracks (" + trackNames(scan.monitored) + ")");
                 MOD.log("back to normal (from " + source + "): reactivated " + reactivate.size() + " devices"
                         + (reactivate.isEmpty() ? "" : " (" + names(reactivate) + ")")
@@ -186,7 +189,7 @@ public final class PdtActions implements ActionProvider {
     }
 
     /** The devices to deactivate (active or not), and the Time Shift devices on the multiclock track(s). */
-    private record Scan(List<xlG> targets, List<xlG> timeShifts, List<ynF> monitored) {}
+    private record Scan(List<xlG> targets, List<xlG> timeShifts, List<ynF> monitored, List<xlG> offAfterJam) {}
 
     /** Walks the document from the project down, each object once. */
     private static Scan scan(oDc project) {
@@ -237,7 +240,9 @@ public final class PdtActions implements ActionProvider {
         List<xlG> timeShifts = new ArrayList<>();
         for (xlG d : shifts) if (clockTracks.contains(track((oDc) d))) timeShifts.add(d);
         if (masters.isEmpty()) MOD.log("master track not found: HW FX are left alone everywhere");
-        return new Scan(masters.isEmpty() ? pluginsAndInstruments(out) : out, timeShifts, monitored);
+        List<xlG> offAfterJam = new ArrayList<>();
+        for (xlG d : candidates) if (HW_INSTRUMENT.equals(id(d)) && offAfterJamTrack(track((oDc) d))) offAfterJam.add(d);
+        return new Scan(masters.isEmpty() ? pluginsAndInstruments(out) : out, timeShifts, monitored, offAfterJam);
     }
 
     /** The track a device sits on (through any containers and chains), or null: the first parent with a
@@ -257,9 +262,10 @@ public final class PdtActions implements ActionProvider {
         return out;
     }
 
-    /** The drum machines synced by the multiclock: their tracks monitor only in jam mode, so a recording is
-     *  never heard out of sync. Matched in the track name, lower case, letters and digits only ("TR-808" too). */
-    private static final String[] MONITOR_ONLY_IN_JAM = {"mpc3000", "tr808", "sp1200"};
+    /** The drum machines synced by the multiclock, and the audio track of the S-760 played by the MPC3000
+     *  ("S-760 (MPC)"): these tracks monitor only in jam mode, so a recording is never heard out of sync.
+     *  Matched in the track name, lower case, letters and digits only ("TR-808" too). */
+    private static final String[] MONITOR_ONLY_IN_JAM = {"mpc3000", "tr808", "sp1200", "s760mpc"};
 
     private static boolean monitoredName(com.bitwig.flt.document.core.master.TL track) {
         String n;
@@ -268,6 +274,35 @@ public final class PdtActions implements ActionProvider {
         n = n.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]", "");
         for (String k : MONITOR_ONLY_IN_JAM) if (n.contains(k)) return true;
         return false;
+    }
+
+    /** The track of the S-760 played from Bitwig ("S-760", an HW Instrument): leaving jam mode switches its HW
+     *  Instrument off with the device's on/off switch (not deactivated), so its audio input is not heard while
+     *  the S-760 is played by the MPC3000 on the audio track "S-760 (MPC)". The whole name, letters and digits
+     *  only, must be "s760": "S-760 (MPC)" is not matched. */
+    private static final String OFF_AFTER_JAM_TRACK = "s760";
+
+    private static boolean offAfterJamTrack(oDc track) {
+        if (!(track instanceof com.bitwig.flt.document.core.master.TL ch)) return false;
+        String n;
+        try { n = ch.ca_(); } catch (Throwable t) { return false; }
+        if (n == null) return false;
+        return n.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]", "").equals(OFF_AFTER_JAM_TRACK);
+    }
+
+    /** Turns the on/off switch of these devices off (xlG.sgy(): the "enabled" value, exported to DAWproject as
+     *  Device.enabled; Qe.Grk() reads, Qe.MRY(boolean) sets, as ApiBooleanValueAtom does), one undo step. */
+    private static int switchOffAfterJam(List<xlG> devices) {
+        List<xlG> change = new ArrayList<>();
+        for (xlG d : devices) { try { if (((Qe) (Object) d.sgy()).Grk()) change.add(d); } catch (Throwable e) { /* gone */ } }
+        if (change.isEmpty()) return 0;
+        try {
+            com.bitwig.flt.document.core.master.eos.cfM(change, () -> { for (xlG d : change) ((Qe) (Object) d.sgy()).MRY(false); });
+        } catch (Throwable e) {
+            MOD.log("could not switch the HW Instrument off", e);
+            return 0;
+        }
+        return change.size();
     }
 
     /** Sets the monitor mode of these tracks (as the speaker button next to the input does), one undo step. */
