@@ -4,7 +4,7 @@
     "id": "group-record",
     "name": "Group: Record into the Group and the Tracks Inside",
     "area": "Clip Launcher",
-    "version": "0.2.0-dev.45",
+    "version": "0.2.0-dev.46",
     "author": "daim",
     "description": "Special case, source only. For the group track named Osmose only: its arm button arms the group and the tracks inside it, and its launcher slots work like a track's. The record button in an empty group slot records the group's input as an audio clip and a clip on every armed track inside, in the same row; a click on the group's clip ends all of them together, and the group's stop buttons stop the tracks inside too.",
     "homepage": "https://github.com/daim/bitwig-mods/tree/main/mods/group-record",

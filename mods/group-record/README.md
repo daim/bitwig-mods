@@ -24,7 +24,7 @@ Every other group and track is left as Bitwig has it.
 **Settings > Mods > Group Record:**
 
 - *Enable Group Record (recording into the group Osmose)*, on by default. Off: the group behaves as any group again. Restart Bitwig after switching it, as parts Bitwig has already drawn keep their state until they are rebuilt.
-- *Auto-arm the group Osmose when it is selected*, off by default. For Bitwig's "auto-arm" of instrument and audio tracks, which leaves groups out: selecting the group arms it and disarms the track selected before; selecting another track disarms the group again (not while it records).
+- *Auto-arm the group Osmose when it is selected*, off by default. For Bitwig's "auto-arm" of instrument and audio tracks, which leaves groups out: selecting the group, or a track inside it, arms the group (its own arm too, which opens its monitoring) and disarms the track selected before; moving between the group and the tracks inside keeps it armed, so a MIDI clip on the track inside stays audible through the group; selecting a track outside disarms the group again (not while it records).
 
 What it did is written to the Patchbay session log, with the prefix `[group-record]`.
 
@@ -36,4 +36,4 @@ What it did is written to the Patchbay session log, with the prefix `[group-reco
 
 ## Status
 
-Used in Bitwig 6.1.4 (macOS) with Patchbay 0.36.0-dev.17, 29.12.2026: arm, recording audio and MIDI, stopping by the group's clip, monitoring on Auto, auto-arm, the slots' look and the stop button ■ work. Built for macOS only. Not tested on purpose yet: the enable switch, and recording into a row where a track inside already has a clip.
+Auto-arm as described above (0.2.0-dev.46) used on 02.01.2027. Used in Bitwig 6.1.4 (macOS) with Patchbay 0.36.0-dev.17, 29.12.2026: arm, recording audio and MIDI, stopping by the group's clip, monitoring on Auto, auto-arm, the slots' look and the stop button ■ work. Built for macOS only. Not tested on purpose yet: the enable switch, and recording into a row where a track inside already has a clip.

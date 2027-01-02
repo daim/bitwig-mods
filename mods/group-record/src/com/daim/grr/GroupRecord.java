@@ -224,13 +224,29 @@ public final class GroupRecord {
                 if (master == null || !autoArm()) { WAS_SELECTED = false; return; }
                 oDc group = master.J_();
                 List<oDc> now = selectedItems(group);
-                boolean selected = now.contains(group) || now.contains(master);
+                // the group counts as selected when the group itself or a track inside it is selected, so that
+                // clicking "Osmose Midi" keeps the group armed and its monitoring open (dev.46)
+                boolean selected = inGroupSelection(now, group, master);
                 List<oDc> before = LAST_SELECTED;
                 LAST_SELECTED = now;
-                if (selected == WAS_SELECTED) return;
+                if (selected == WAS_SELECTED) {
+                    // selection moved inside the group (group <-> track inside): Bitwig's own auto-arm may have
+                    // changed arms meanwhile, so make sure the group's own arm (monitoring) is still on
+                    if (selected && AUTO_ARMED && !now.equals(before) && !(anyChildArmed(group) && masterArmed(master))) {
+                        armGroup(group, true);
+                        MOD.log("auto-arm: selection moved inside the group, armed again");
+                    }
+                    return;
+                }
                 WAS_SELECTED = selected;
                 if (selected) disarmPreviouslySelected(before, group);
-                if (selected && !anyChildArmed(group)) { armGroup(group, true); AUTO_ARMED = true; MOD.log("auto-arm: group selected, armed"); }
+                // dev.46: not only when no track inside is armed: also when the group's own arm is off, which
+                // happened when coming from "Osmose Midi" (it was still armed, so nothing was done, no monitoring)
+                if (selected && !(anyChildArmed(group) && masterArmed(master))) {
+                    armGroup(group, true); AUTO_ARMED = true;
+                    MOD.log("auto-arm: group selected, armed");
+                }
+                else if (selected) { AUTO_ARMED = true; MOD.log("auto-arm: group selected, was armed already"); }
                 else if (!selected && AUTO_ARMED && RECORDING_ROWS.isEmpty()) { armGroup(group, false); AUTO_ARMED = false; MOD.log("auto-arm: group deselected, disarmed"); }
                 else if (!selected) AUTO_ARMED = false;
             } catch (Throwable t) {
@@ -240,6 +256,18 @@ public final class GroupRecord {
     }
 
     private static volatile List<oDc> LAST_SELECTED = List.of();
+
+    /** The group, its master track or a track inside the group is in the selection. */
+    private static boolean inGroupSelection(List<oDc> now, oDc group, oDc master) {
+        List<oDc> inside = children(group);
+        for (oDc o : now) if (o == group || o == master || o.J_() == group || inside.contains(o)) return true;
+        return false;
+    }
+
+    /** The group's own arm (the master track's), which switches the group's monitoring Auto. */
+    private static boolean masterArmed(oDc master) {
+        return master instanceof iKU m && m.LGf() != null && m.LGf().getBoolValue();
+    }
 
     /** The project's channel selection (display_settings/channel_selection/selected_items). */
     private static List<oDc> selectedItems(oDc group) {
