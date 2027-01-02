@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "drums-record-length",
+    "name": "Launcher: Fixed Recording Length for Drums",
+    "area": "Clip Launcher",
+    "version": "0.1.0-dev.3",
+    "author": "daim",
+    "description": "Special case, source only. Just before a launcher slot records, it sets the project's Post Recording Action: Play Recorded when the slot's track is inside the group named Drums and every armed track is too, Off otherwise. The delay stays as set in the Project panel (e.g. 2 bars), so drums end by themselves and synths record until stopped.",
+    "homepage": "https://github.com/daim/bitwig-mods/tree/main/mods/drums-record-length",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.daim.drl.DrumsRecordLength"
+  },
+  "targets": {
+    "Bie.tp2": {
+      "kind": "method",
+      "owner": "Bie",
+      "name": "tp2",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "slot-record",
+      "target": "Bie.tp2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "slotRecord",
+        "descriptor": "(LBie;)V",
+        "args": [
+          "this"
+        ]
+      }
+    }
+  ],
+  "resources": {
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    }
+  }
+}
